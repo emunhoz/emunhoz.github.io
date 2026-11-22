@@ -1,13 +1,80 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getSitePaths } from "../lib/site-paths";
+
+const paths = await getSitePaths();
 ---
 
 <Base title="Not found" description="This page does not exist.">
-  <div class="container">
-    <h1 class="rise">Not found</h1>
-    <p class="lead rise" style="--i: 1">This page does not exist.</p>
+  <div class="container prose" data-paths={JSON.stringify(paths)}>
+    <h1 class="rise">
+      Not found<button class="ball" type="button" aria-label="Kick the ball"><span aria-hidden="true"></span></button>
+    </h1>
+    <p class="lead rise" style="--i: 1"><code class="path">This page</code> doesn't exist.</p>
+    <p class="lead rise suggestion" style="--i: 2" hidden>Did you mean <a></a>?</p>
+    <p class="lead rise" style="--i: 3">
+      Or <button class="palette-hint" type="button">search</button><span class="shortcut" aria-hidden="true"> ⌘K</span>.
+    </p>
+    <p class="kicks" aria-live="polite"></p>
   </div>
 </Base>
+
+<script>
+  import { findClosestPath } from "../lib/closest-path";
+
+  const CRAQUE_AT = 10;
+  const KICK_HEIGHT_EM = 1.6;
+  const KICK_MS = 520;
+
+  const container = document.querySelector<HTMLElement>("[data-paths]");
+  const pathLabel = document.querySelector<HTMLElement>(".path");
+  const suggestion = document.querySelector<HTMLElement>(".suggestion");
+  const suggestionLink = suggestion?.querySelector("a");
+  const ball = document.querySelector<HTMLButtonElement>(".ball");
+  const ballDot = ball?.querySelector("span");
+  const kicksLabel = document.querySelector<HTMLElement>(".kicks");
+
+  function readRequestedPath(): string {
+    try {
+      return decodeURIComponent(location.pathname);
+    } catch {
+      return location.pathname;
+    }
+  }
+
+  const requested = readRequestedPath();
+  if (pathLabel) pathLabel.textContent = requested;
+
+  const paths: string[] = JSON.parse(container?.dataset.paths ?? "[]");
+  const closest = findClosestPath(requested, paths);
+  if (closest && suggestion && suggestionLink) {
+    suggestionLink.href = closest;
+    suggestionLink.textContent = closest;
+    suggestion.hidden = false;
+  }
+
+  function kicksText(count: number): string {
+    const label = `${count} ${count === 1 ? "kick" : "kicks"}`;
+    return count >= CRAQUE_AT ? `${label}. Craque.` : label;
+  }
+
+  let kicks = 0;
+  const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  ball?.addEventListener("click", () => {
+    kicks += 1;
+    if (kicksLabel) kicksLabel.textContent = kicksText(kicks);
+    if (prefersReducedMotion.matches) return;
+    ballDot?.animate(
+      [
+        { transform: "translateY(0)", easing: "cubic-bezier(0.2, 0.7, 0.4, 1)" },
+        { transform: `translateY(-${KICK_HEIGHT_EM}em)`, easing: "cubic-bezier(0.6, 0, 0.8, 0.3)" },
+        { transform: "translateY(0)" },
+      ],
+      { duration: KICK_MS },
+    );
+  });
+</script>
 
 <style>
   .container {
@@ -18,14 +85,81 @@ import Base from "../layouts/Base.astro";
     box-sizing: border-box;
   }
   h1 {
-    margin: 0 0 0.5rem;
+    margin: 0 0 1rem;
     font-size: 2.25rem;
     font-weight: 500;
   }
   .lead {
-    margin: 0;
+    margin: 0 0 0.25rem;
     font-size: 1.1875rem;
     line-height: 1.5;
     color: var(--link);
+  }
+  .path {
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .lead a,
+  .palette-hint {
+    color: var(--text);
+  }
+  .palette-hint {
+    font: inherit;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .palette-hint:is(:hover, :focus-visible) {
+    text-decoration-color: var(--accent);
+  }
+  .shortcut {
+    font-size: 0.85em;
+  }
+  @media (pointer: coarse) {
+    .shortcut {
+      display: none;
+    }
+  }
+
+  /* The title's accent dot is the ball: a 44px hit area around a 0.2em mark. */
+  .ball {
+    display: inline-grid;
+    place-items: end center;
+    width: 44px;
+    height: 44px;
+    margin: 0 -14px -0.15em -14px;
+    padding: 0 0 0.32em;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    vertical-align: baseline;
+    font-size: inherit;
+  }
+  .ball span {
+    width: 0.2em;
+    height: 0.2em;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ball span {
+      transition: transform 150ms ease-out;
+    }
+    .ball:hover span {
+      transform: translateY(-0.08em);
+    }
+  }
+
+  .kicks {
+    min-height: 1.5em;
+    margin: 2rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--link);
+    font-variant-numeric: tabular-nums;
   }
 </style>
