@@ -3,3 +3,5 @@ dist/
 .astro/
 .remember/
 .DS_Store
+
+.playwright-mcp/
