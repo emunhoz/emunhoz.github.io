@@ -18,6 +18,7 @@ const work = defineCollection({
     summary: z.string(),
     role: z.string(),
     year: z.string(),
+    date: z.coerce.date(),
     order: z.number(),
     outcome: z.string().optional(),
     link: z.url().optional(),

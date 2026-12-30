@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
 import { getPublishedWork } from "../../lib/work";
 
 const entries = await getPublishedWork();
@@ -13,7 +14,7 @@ const entries = await getPublishedWork();
         entries.map((entry, i) => (
           <li class="rise" style={`--i: ${i}`}>
             <a href={`/work/${entry.id}/`}>
-              <span class="meta">{entry.data.role} · {entry.data.year}</span>
+              <span class="meta">{entry.data.role} · <FormattedDate date={entry.data.date} /></span>
               <h2>{entry.data.title}</h2>
               <p>{entry.data.summary}</p>
             </a>
@@ -47,6 +48,9 @@ const entries = await getPublishedWork();
   }
   .meta {
     color: var(--link);
+  }
+  .meta :global(time) {
+    white-space: nowrap;
   }
   h2 {
     margin: 0;
