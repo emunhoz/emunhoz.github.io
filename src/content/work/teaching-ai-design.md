@@ -27,7 +27,7 @@ setlist is my app for keeping a list of the concerts you go to. Like most apps, 
 ![Some of the blocks: four colors, two text sizes, three buttons and three concert cards](./teaching-ai-design/blocks.png)
 ![The home screen of the app, made with the same colors, text sizes, button and cards](./teaching-ai-design/blocks-screen.png)
 
-*The first picture shows some blocks from my box. The second shows a screen made with them. I draw both in a design tool called Penpot before writing any code.*
+*The first picture shows some blocks from my box. The second shows a screen made with them. I draw both in a design tool called Penpot before writing any code. You can [look inside the box here](https://design.penpot.app/?screen=viewer&file-id=7d3e61e0-34c6-81f6-8009-068452aef861&page-id=7d3e61e0-34c6-81f6-8009-068452aef862&section=interactions&index=0&share-id=b6314a1f-8f01-4886-9887-2374782abe4a).*
 
 Today, AI can write the code for a new screen. I gave an AI my box of blocks and asked for some screens. They worked, and they used the right blocks. But they didn't look like my app.
 
