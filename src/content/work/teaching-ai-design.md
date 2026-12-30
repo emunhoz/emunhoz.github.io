@@ -9,8 +9,8 @@ outcome: "One short page of written rules made the AI's screens match my app's s
 draft: false
 ---
 
-![A list of concerts made with no help. The title is small, the list is wider than the dashed lines, and the concerts are plain lines of text](./setlist/list-no-help.png)
-![The same list made with the rules. The title is large, everything fits between the dashed lines, and each concert has its own white card](./setlist/list-with-rules.png)
+![A list of concerts made with no help. The title is small, the list is wider than the dashed lines, and the concerts are plain lines of text](./teaching-ai-design/list-no-help.png)
+![The same list made with the rules. The title is large, everything fits between the dashed lines, and each concert has its own white card](./teaching-ai-design/list-with-rules.png)
 
 *The same AI made both screens. For the second one, it had read my page of rules first.*
 
@@ -24,8 +24,8 @@ What was missing with no help:
 
 setlist is my app for keeping a list of the concerts you go to. Like most apps, it has a style of its own: certain colors, buttons, text sizes and spacing. Designers call this set of shared pieces a **design system**. It is a bit like a box of building blocks, made so that every screen looks like part of the same app.
 
-![Some of the blocks: four colors, two text sizes, three buttons and three concert cards](./setlist/blocks.png)
-![The home screen of the app, made with the same colors, text sizes, button and cards](./setlist/blocks-screen.png)
+![Some of the blocks: four colors, two text sizes, three buttons and three concert cards](./teaching-ai-design/blocks.png)
+![The home screen of the app, made with the same colors, text sizes, button and cards](./teaching-ai-design/blocks-screen.png)
 
 *The first picture shows some blocks from my box. The second shows a screen made with them. I draw both in a design tool called Penpot before writing any code.*
 
@@ -75,8 +75,8 @@ I used ten of the jobs while I was writing the rules. I kept the other five hidd
 
 Here is a second example, on a phone:
 
-![An empty list made with no help. The title is small and the card has four round corners](./setlist/card-no-help.png)
-![The same screen made with the rules. The title is larger and the bottom-left corner of the card is almost square](./setlist/card-with-rules.png)
+![An empty list made with no help. The title is small and the card has four round corners](./teaching-ai-design/card-no-help.png)
+![The same screen made with the rules. The title is larger and the bottom-left corner of the card is almost square](./teaching-ai-design/card-with-rules.png)
 
 1. The title is too small again.
 2. All four corners of the card are round. In my app, the bottom-left one is almost square. It is a small detail, but it is on almost every card, so you notice when it is gone.
@@ -91,7 +91,7 @@ I chose these two examples because the differences are easy to see. Both come fr
 
 In one hidden job, the AI had to fix a form and show the word "Saved" at the end. With the rules, five of six tries failed. Without them, none did.
 
-![The same form, after saving. Without help, the word Saved is almost black. With the rules, it is light green and hard to read](./setlist/contrast.png)
+![The same form, after saving. Without help, the word Saved is almost black. With the rules, it is light green and hard to read](./teaching-ai-design/contrast.png)
 
 *Look at the word "Saved". On the right, it is hard to read.*
 
@@ -107,7 +107,7 @@ These screens still got a style score of 100%. **A screen can match the style an
 
 After the test, I fixed the block. I work the same way for most choices about the look: put a few options side by side, pick one, and only then change the code.
 
-![The word Saved in four greens. The old green is hard to read. Options A, B and C are darker and easy to read](./setlist/green-options.png)
+![The word Saved in four greens. The old green is hard to read. Options A, B and C are darker and easy to read](./teaching-ai-design/green-options.png)
 
 *The number shows how much the word "Saved" stands out from the white card behind it. For text this size, it should be at least 4.5.*
 
