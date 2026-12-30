@@ -61,6 +61,23 @@ const { Content } = await render(entry);
     text-decoration-color: var(--accent);
     text-underline-offset: 0.2em;
   }
+  .content :global(table) {
+    width: 100%;
+    margin: 1.75rem 0 0;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .content :global(:is(th, td)) {
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: bottom;
+  }
+  .content :global(th) {
+    font-weight: 500;
+    line-height: 1.3;
+  }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .content :global(:is(img, h2, pre, blockquote)) {
