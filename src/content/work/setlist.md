@@ -97,6 +97,8 @@ In one hidden job, the AI had to fix a form and show the word "Saved" at the end
 
 The AI chose a green from my design system called "success". The name sounds perfect for this. But that green is too light for text, and many people would struggle to read it.
 
+Later, I ran this job 18 more times with the same green. With the rules, 11 of 12 tries failed. This time, 3 of 6 failed without them too. So the AI can make this mistake on its own, but the rules made it much more common.
+
 My rules never mention this green, and I don't know why they led the AI to it. But part of the mistake is mine: my box had a block with a good name and no warning.
 
 These screens still got a style score of 100%. **A screen can match the style and still be hard to use.** That is why I needed both kinds of checks.
@@ -113,7 +115,16 @@ All three new greens are easy to read. I chose A because it is the closest to th
 
 I also added an automatic check. If someone makes this green too light again, person or AI, the check fails.
 
-All the results on this page are from before this fix. I haven't run the test again yet.
+Then I ran the same job again with the new green. This is how many tries failed, counting every run of this job:
+
+| | Old green | New green |
+| --- | --- | --- |
+| With the rules | 16 of 18 | 0 of 12 |
+| Without the rules | 3 of 12 | 0 of 6 |
+
+With the new green, the AI picked this block in all 18 tries, and now it is safe to use. **Fixing the block worked, and I didn't have to change the rules.**
+
+I only repeated this one job. The other results on this page are from before the fix.
 
 ## What to keep in mind
 
@@ -126,6 +137,8 @@ All the results on this page are from before this fix. I haven't run the test ag
 
 Start with one page of clear rules. It was the simplest thing I tried, and it helped the most.
 
-Next, I want to repeat the test with the new green, more jobs and a stronger AI.
+When the AI makes the same mistake again and again, look at the blocks too. The problem may be there.
+
+Next, I want to repeat the test with more jobs and a stronger AI.
 
 The code is private for now, but I'm happy to show it to you if you ask.
