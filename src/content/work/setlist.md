@@ -107,6 +107,6 @@ These screens still got a style score of 100%. **A screen can match the style an
 
 Start with one page of clear rules. It was the simplest thing I tried, and it helped the most.
 
-Next, I will fix that green, so nobody can make the same mistake, person or AI. Then I want to repeat the test with more jobs and a stronger AI.
+Since the test, I have fixed that green, and an automatic check now fails if it gets too light again. All the results on this page are from before the fix. Next, I want to repeat the test with more jobs and a stronger AI.
 
 The code is private for now, but I'm happy to show it to you if you ask.
