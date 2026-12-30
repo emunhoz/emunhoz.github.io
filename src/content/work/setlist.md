@@ -24,6 +24,11 @@ What was missing with no help:
 
 setlist is my app for keeping a list of the concerts you go to. Like most apps, it has a style of its own: certain colors, buttons, text sizes and spacing. Designers call this set of shared pieces a **design system**. It is a bit like a box of building blocks, made so that every screen looks like part of the same app.
 
+![Some of the blocks: four colors, two text sizes, three buttons and three concert cards](./setlist/blocks.png)
+![The home screen of the app, made with the same colors, text sizes, button and cards](./setlist/blocks-screen.png)
+
+*The first picture shows some blocks from my box. The second shows a screen made with them. I draw both in a design tool called Penpot before writing any code.*
+
 Today, AI can write the code for a new screen. I gave an AI my box of blocks and asked for some screens. They worked, and they used the right blocks. But they didn't look like my app.
 
 The AI had the blocks. Nobody had told it how I put them together.
@@ -96,6 +101,20 @@ My rules never mention this green, and I don't know why they led the AI to it. B
 
 These screens still got a style score of 100%. **A screen can match the style and still be hard to use.** That is why I needed both kinds of checks.
 
+## Fixing the green
+
+After the test, I fixed the block. I work the same way for most choices about the look: put a few options side by side, pick one, and only then change the code.
+
+![The word Saved in four greens. The old green is hard to read. Options A, B and C are darker and easy to read](./setlist/green-options.png)
+
+*The number shows how much the word "Saved" stands out from the white card behind it. For text this size, it should be at least 4.5.*
+
+All three new greens are easy to read. I chose A because it is the closest to the old one. B looks too much like the yellow-green of my main button, and C is closer to blue.
+
+I also added an automatic check. If someone makes this green too light again, person or AI, the check fails.
+
+All the results on this page are from before this fix. I haven't run the test again yet.
+
 ## What to keep in mind
 
 - My rules teach the same habits that the score measures, so I expected the score to go up. What I didn't know was how much, or if it would work on new jobs.
@@ -107,6 +126,6 @@ These screens still got a style score of 100%. **A screen can match the style an
 
 Start with one page of clear rules. It was the simplest thing I tried, and it helped the most.
 
-Since the test, I have fixed that green, and an automatic check now fails if it gets too light again. All the results on this page are from before the fix. Next, I want to repeat the test with more jobs and a stronger AI.
+Next, I want to repeat the test with the new green, more jobs and a stronger AI.
 
 The code is private for now, but I'm happy to show it to you if you ask.
