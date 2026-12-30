@@ -6,7 +6,7 @@ year: "2026"
 date: 2026-12-30
 order: 3
 outcome: "One short page of written rules made the AI's screens match my app's style, and cost about a third less. A more complex tool made no clear difference. The rules also made one task worse."
-draft: true
+draft: false
 ---
 
 ![Two versions of the same screen, made by the same AI. Without help, the content starts far to the left and the concert has no card. With the rules, everything sits in the center and the concert is on a white card](./setlist/before-after.png)
