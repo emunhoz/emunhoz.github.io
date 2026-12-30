@@ -1,73 +1,95 @@
 ---
-title: A design system for AI agents
-summary: I gave coding agents a skill and an MCP server for my design system, then ran 180 tests to see which one helps.
-role: Design systems & evaluation
+title: Teaching AI to follow a design
+summary: AI can build a screen that works but looks wrong. I tried two ways to teach it my app's style, and compared them on 180 screens.
+role: Design systems & testing
 year: "2026"
+date: 2026-12-30
 order: 3
-outcome: "A 400-word skill took design fidelity from 74% to 100% on tasks it was not tuned on, at about a third less cost over all tasks. The MCP server showed no gain, and the skill made one task worse."
+outcome: "One short page of written rules made the AI's screens match my app's style, and cost about a third less. A more complex tool made no clear difference. The rules also made one task worse."
 draft: true
 ---
 
-![The same screen built by the same model on a desktop. Without help, the content starts far to the left and the show has no card. With the skill, it sits in a centered column and the show is on a white card with one tighter corner](./setlist/before-after.png)
+![Two versions of the same screen, made by the same AI. Without help, the content starts far to the left and the concert has no card. With the rules, everything sits in the center and the concert is on a white card](./setlist/before-after.png)
 
-## Problem
+*The same AI made both screens. On the right, it had read my page of rules first.*
 
-setlist is my app for logging concerts, with its own tokens and ten shared components. Inside the app, coding agents get the look mostly right, because they can copy the screens around them. In a new project with only the design system installed, that help is gone: the screens build, pass lint and use the right components, but they don't look like setlist.
+## The problem
 
-Two fixes are popular: a **skill**, a short text file the agent reads, and an **MCP server**, tools it can call to look up components and tokens. I built both, and wanted to know if either one works.
+setlist is my app for keeping a list of the concerts you go to. Like most apps, it has a style of its own: certain colors, buttons, text sizes and spacing. Designers call this set of shared pieces a **design system**. It is a bit like a box of building blocks, made so that every screen looks like part of the same app.
 
-## Hardest design decision: what counts as good
+Today, AI can write the code for a new screen. I gave an AI my box of blocks and asked for some screens. They worked, and they used the right blocks. But they didn't look like my app.
 
-My first checks were pass or fail: the screen builds, passes lint, uses real tokens, reuses the right components, has no accessibility errors and does what the task asks. In my first trials, agents with no help passed nearly all of them, so those checks could not show an improvement.
+The AI had the blocks. Nobody had told it how I put them together.
 
-What was missing was the look. I went through the app and turned four of its habits into measurements:
+## Two ways to help
 
-- content stays in one narrow, centered column, even on desktop;
-- the side margin on a phone is 16 or 20 pixels;
-- the page title uses one of three sizes;
-- cards have a tighter bottom-left corner.
+**A page of rules.** One page of plain text that the AI reads before it starts. For example, it says to keep everything in one narrow column in the center. In AI tools, this is called a *skill*.
 
-I call the share of habits a screen keeps its **fidelity**, and report it apart from pass or fail.
+**A lookup tool.** A small program the AI can ask questions, such as "Which buttons exist?" or "Where is this card used?" This is called an *MCP server*.
 
-## How it was tested
+Many teams are building these now. I wanted to know if they really help.
 
-- **Tasks:** 15 small screens. Ten were for tuning the skill. Five were held out: no agent ran them until the final test.
-- **Setup:** Claude Haiku 5.5 in an empty Next.js app with only the design system installed, so it could not copy existing screens.
-- **Runs:** four conditions, 15 tasks, three times each, in shuffled order. 180 runs for $2.08.
-- **Rules set first:** the tasks, checks and analysis were fixed before the final test.
+## The hard part: measuring "looks right"
 
-## Results
+First, I checked simple things. Does the screen open? Do the buttons work? Can people read the text? The AI passed almost every time, even with no help. So these checks could not tell me if my two ideas made anything better.
 
-| | Passed | Fidelity | Held-out fidelity | Cost per run |
+I needed to measure the look. I studied my app and found four habits that a computer can check:
+
+- Everything sits in one narrow column in the center.
+- On a phone, the space at the sides is always one of two sizes.
+- The main title is always one of three sizes.
+- Cards have three round corners and one that is almost square.
+
+The more of these habits a screen follows, the higher its **style score**. 100% means it follows all of them.
+
+## The test
+
+I wrote down 15 small jobs, such as "make a screen to invite a friend". The AI did each job in four ways: with no help, with the rules, with the lookup tool, and with both. It did everything three times, because AI gives a different answer each time.
+
+That makes 180 screens. All of them together cost $2.08.
+
+I used ten of the jobs while I was writing the rules. I kept the other five hidden until the final test. It is like an exam: if you have already seen the questions, a good grade doesn't prove much.
+
+## What happened
+
+| | Style score | Style score, hidden jobs | Screens that passed the simple checks | Cost per screen |
 | --- | --- | --- | --- | --- |
-| No help | 43/45 | 65% | 74% | $0.014 |
-| Skill | 41/45 | 100% | 100% | $0.009 |
-| MCP | 44/45 | 69% | 71% | $0.013 |
-| Both | 42/45 | 99% | 98% | $0.010 |
+| No help | 65% | 74% | 43 of 45 | 1.4¢ |
+| Rules | 100% | 100% | 41 of 45 | 0.9¢ |
+| Lookup tool | 69% | 71% | 44 of 45 | 1.3¢ |
+| Both | 99% | 98% | 42 of 45 | 1.0¢ |
 
-**The skill worked.** On the held-out tasks it added 26 points of fidelity (95% interval: 17 to 33). Every agent that had it opened it, without being told to.
+**The rules worked.** The screens followed my app's style, even in the five hidden jobs.
 
-**The MCP server showed no gain in fidelity.** Fewer than half of the agents that had it used it. In an early trial, two agents read that all 14 cards in the app had the tight corner, and still drew even ones. The server gave them a fact. The skill gave them a rule.
+**The lookup tool made no clear difference to the style.** More than half of the time, the AI didn't use it. In an early try, it even read that all 14 cards in my app had the special corner, and then made normal ones. Knowing a fact is not the same as being told what to do.
 
-**Neither changed how many screens passed.** The differences are too small to tell from chance.
+**Neither one made more screens pass the simple checks.** Those small differences could be luck.
 
 ## What got worse
 
-One held-out task asks the agent to repair a form and show "Saved" at the end. With the skill, five of six runs failed it. Without the skill, none did.
+In one hidden job, the AI had to fix a form and show the word "Saved" at the end. With the rules, five of six tries failed. Without them, none did.
 
-![The same form after saving. Without help, "Saved" is near-black. With the skill, it is a light green that is hard to read](./setlist/contrast.png)
+![The same form, after saving. Without help, the word Saved is almost black. With the rules, it is light green and hard to read](./setlist/contrast.png)
 
-The agents picked `text-feedback-success`. The name sounds right, but that green has a contrast of 1.8:1 on white, and text needs 4.5:1. The skill never mentions the token, and I don't know why it leads there. The deeper fault is in the design system: it offers a text color that can't be used for text.
+*Look at the word "Saved". On the right, it is hard to read.*
 
-The fidelity score was 100% on every one of those failures. It took a separate accessibility check to see them.
+The AI chose a green from my design system called "success". The name sounds perfect for this. But that green is too light for text, and many people would struggle to read it.
 
-## What this does not prove
+My rules never mention this green, and I don't know why they led the AI to it. But part of the mistake is mine: my box had a block with a good name and no warning.
 
-- The skill teaches the same habits the score measures, so some gain was expected. The open questions were how much, and whether it held on new tasks.
-- Five held-out tasks, one model and one app are a small sample.
-- The tasks, the checks, the skill and the server all came from the same place: I directed the work, and Claude Code wrote most of it.
-- Eight runs were cut off before they had a score, by faults in my test runner and one restart, and were run again.
+These screens still got a style score of 100%. **A screen can match the style and still be hard to use.** That is why I needed both kinds of checks.
 
-## What I'd do next
+## What to keep in mind
 
-Fix the green first, so the wrong choice isn't there to make. Then run the same tests on a larger model and more unseen tasks. I'd keep the skill, and keep the MCP server only if it earns its place on a larger system.
+- My rules teach the same habits that the score measures, so I expected the score to go up. What I didn't know was how much, or if it would work on new jobs.
+- This was a small test: one AI model (Claude Haiku 5.5), one app and five hidden jobs.
+- I led the work and made the decisions. An AI, Claude Code, wrote most of the code, the rules and the checks.
+- Eight tries stopped halfway because of problems on my side, so I ran them again.
+
+## What I learned
+
+Start with one page of clear rules. It was the simplest thing I tried, and it helped the most.
+
+Next, I will fix that green, so nobody can make the same mistake, person or AI. Then I want to repeat the test with more jobs and a stronger AI.
+
+The code is private for now, but I'm happy to show it to you if you ask.
