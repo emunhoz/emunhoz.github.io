@@ -9,9 +9,16 @@ outcome: "One short page of written rules made the AI's screens match my app's s
 draft: false
 ---
 
-![Two versions of the same screen, made by the same AI. Without help, the content starts far to the left and the concert has no card. With the rules, everything sits in the center and the concert is on a white card](./setlist/before-after.png)
+![A list of concerts made with no help. The title is small, the list is wider than the dashed lines, and the concerts are plain lines of text](./setlist/list-no-help.png)
+![The same list made with the rules. The title is large, everything fits between the dashed lines, and each concert has its own white card](./setlist/list-with-rules.png)
 
-*The same AI made both screens. On the right, it had read my page of rules first.*
+*The same AI made both screens. For the second one, it had read my page of rules first.*
+
+What was missing with no help:
+
+1. The title is smaller than my rules ask for on a list.
+2. The list is too wide. The dashed lines show the column my app uses.
+3. The concerts are plain lines. In my app, each one has its own card.
 
 ## The problem
 
@@ -60,6 +67,16 @@ I used ten of the jobs while I was writing the rules. I kept the other five hidd
 | Both | 99% | 98% | 42 of 45 | 1.0¢ |
 
 **The rules worked.** The screens followed my app's style, even in the five hidden jobs.
+
+Here is a second example, on a phone:
+
+![An empty list made with no help. The title is small and the card has four round corners](./setlist/card-no-help.png)
+![The same screen made with the rules. The title is larger and the bottom-left corner of the card is almost square](./setlist/card-with-rules.png)
+
+1. The title is too small again.
+2. All four corners of the card are round. In my app, the bottom-left one is almost square. It is a small detail, but it is on almost every card, so you notice when it is gone.
+
+I chose these two examples because the differences are easy to see. Both come from the ten jobs I used while writing the rules. In both, the AI made the numbered mistakes in all three tries with no help, except for the title, which it got right once.
 
 **The lookup tool made no clear difference to the style.** More than half of the time, the AI didn't use it. In an early try, it even read that all 14 cards in my app had the special corner, and then made normal ones. Knowing a fact is not the same as being told what to do.
 
