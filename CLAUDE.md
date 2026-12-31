@@ -9,7 +9,7 @@ Use Bun for everything. The `--bun` flag in the scripts is required: the system 
 ```sh
 bun install
 bun run dev       # dev server
-bun run check     # astro check (also runs as a hook after edits to .astro/.ts)
+bun run check     # type check with TypeScript 7 (also runs as a hook after edits to .astro/.ts)
 bun run build
 bun run preview
 bun test          # src/lib/*.test.ts
