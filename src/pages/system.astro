@@ -5,6 +5,7 @@ const COLORS = [
   { token: "--bg", use: "Page background" },
   { token: "--text", use: "Body text, active links" },
   { token: "--link", use: "Links and secondary text" },
+  { token: "--surface", use: "Code blocks, pinned items, hover" },
   { token: "--accent", use: "Brand dot, underlines, focus" },
   { token: "--border", use: "Dividers" },
 ];
@@ -20,7 +21,7 @@ const TYPE_SCALE = [
 const DECISIONS = [
   {
     title: "Contrast before taste",
-    body: "The template's #9b9b9b gray failed WCAG AA (2.77:1). It became #767676, the lightest gray that still passes at 4.54:1.",
+    body: "The template's #9b9b9b gray failed WCAG AA (2.77:1). It became #6e6e6e, which passes 4.5:1 on both the page (5.1:1) and the --surface tint (4.7:1).",
   },
   {
     title: "Green for marks, not for text",
@@ -32,7 +33,7 @@ const DECISIONS = [
   },
   {
     title: "Light and dark from the same tokens",
-    body: "Components only reference tokens. Dark mode redefines five values under prefers-color-scheme; nothing else changes.",
+    body: "Components only reference tokens. Dark mode redefines seven values under prefers-color-scheme; nothing else changes.",
   },
   {
     title: "Almost no JavaScript",

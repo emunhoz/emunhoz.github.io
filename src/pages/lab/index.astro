@@ -71,8 +71,10 @@ const experiments = (await getCollection("lab")).toSorted(
     line-height: 1.5;
   }
   .pinned {
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border);
+    padding: 1.25rem;
+    margin-inline: -1.25rem;
+    border-radius: 8px;
+    background: var(--surface);
   }
   .links {
     display: flex;
