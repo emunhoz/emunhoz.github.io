@@ -1,10 +1,11 @@
 :root {
   --bg: #fff;
   --text: #222;
-  --link: #767676;
+  --link: #6e6e6e;
   --link-hover: #000;
   --accent: #0e9f8a;
   --border: #eaeaea;
+  --surface: #f3f6f5;
   color-scheme: light;
 }
 
@@ -16,6 +17,7 @@
     --link-hover: #fff;
     --accent: #2ee6c4;
     --border: #2a2a2a;
+    --surface: #161b1a;
     color-scheme: dark;
   }
 }
@@ -27,6 +29,7 @@
   --link-hover: #fff;
   --accent: #2ee6c4;
   --border: #2a2a2a;
+  --surface: #161b1a;
   color-scheme: dark;
 }
 
@@ -82,13 +85,16 @@ pre {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) :is(.astro-code, .astro-code span) {
     color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
   }
 }
 
 :root[data-theme="dark"] :is(.astro-code, .astro-code span) {
   color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Shiki writes the theme background inline; !important is the only way to swap in the token */
+.astro-code {
+  background-color: var(--surface) !important;
 }
 
 
@@ -151,7 +157,7 @@ pre {
 .prose :not(pre) > code {
   font-size: 85%;
   padding: 0.2em 0.4em;
-  background-color: color-mix(in srgb, var(--text) 6%, transparent);
+  background-color: var(--surface);
   border-radius: 3px;
 }
 .prose blockquote {
